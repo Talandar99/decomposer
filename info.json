@@ -1,0 +1,23 @@
+{
+    "name": "decomposer",
+    "version": "1.0.0",
+    "title": "Decomposer",
+    "author": "Talandar",
+    "dependencies": [
+        "base >= 2.0",
+        "space-age",
+        "quality",
+        "? skewer_planet_vesta",
+        "? Muria",
+        "(?) crushing-industry",
+        "(?) maraxsis",
+        "(?) maraxsis-classic",
+        "! spoilage-solution-and-more",
+        "! frozen-food-and-more",
+        "! frozen-goodies-and-more"
+    ],
+    "description": "Introduces a building that recycles spoilage, breaks down agricultural resources, and utilizes specialized bacteria to bio-decompose solid rocks and ores into dusts.",
+    "factorio_version": "2.1",
+    "space_travel_required": true,
+    "spoiling_required": true
+}

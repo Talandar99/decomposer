@@ -1,0 +1,75 @@
+==============================================================================
+TALANDAR MODDING LICENSE (October 2026)
+==============================================================================
+Copyright (c) 2026 Talandar. All rights reserved.
+
+This modification (hereafter referred to as "the Mod") is protected by
+applicable copyright and intellectual property laws.
+
+1. PERMITTED USE You are granted a non-exclusive, non-transferable, revocable
+licence to download and use the Mod solely for your personal, non-commercial
+enjoyment within the host game or application.
+
+2. CONTENT CREATION & MEDIA PERMISSION You are permitted to showcase, record,
+stream, and review the Mod in online content and media platforms (including,
+but not limited to, YouTube, Twitch, and social media) and monetize such media
+content, provided that you credit the author and provide a direct link to the
+official Mod download page.
+
+3. PROHIBITED USES & RESTRICTIONS BY THIRD PARTIES
+- RE-UPLOAD & REDISTRIBUTION: You are strictly prohibited from re-uploading,
+  re-distributing, mirroring, hosting, or sharing the Mod (in whole or in part)
+  on any website, platform, cloud storage, or public/private distribution
+  service other than the official download sources provided directly by the
+  original author.
+  - EXCEPTION: Referencing the Mod as an automatic dependency in other mods or
+    modpack manifests (where the application fetches the Mod directly from the
+    author's official distribution source) is permitted.
+
+- MODIFICATION & DERIVATIVE WORKS: You are strictly prohibited from modifying,
+  adapting, decompiling, reverse engineering, or creating derivative works
+  based on the Mod code, assets, or structure without prior written permission
+  from the author. 
+  - EXCEPTION 1: You are permitted to make temporary modifications solely for
+    your own private, personal offline use, share snippet bug fixes, or submit
+    translation files directly to the author. 
+  - EXCEPTION 2: Creating and distributing standalone translation mods (which
+    contain only localization files and reference this Mod as a dependency) is
+    permitted.
+  - EXCEPTION 3 (FOR CLARITY): Interfacing with, hooking into, or calling the
+    Mod via official game engine mechanisms or author-provided public
+    interfaces (e.g., remote calls or data-stage hooks), as well as creating
+    standalone compatibility patches, is permitted provided no proprietary code
+    or assets from this Mod are re-distributed within those works.
+
+- UNSANCTIONED PATCHES & AUTOMATED ASSEMBLY: You may not distribute tools,
+  scripts, patches, or instructions specifically designed to bypass, alter, or
+  automate the modification of this Mod's files for public distribution.
+
+- COMMERCIAL USE & PAYWALLS: Any commercial use, monetization, or placing the
+  Mod behind paywalls (e.g., Patreon, subscriptions, paid downloads) by third
+  parties is strictly prohibited. The author reserves all exclusive rights to
+  monetize, offer early access, or provide commercial access to the Mod.
+
+4. PERMISSIONS, INQUIRIES & EXCEPTIONS The restrictions in Section 3 are in
+place to maintain the integrity of the Mod and prevent unauthorized
+redistribution or modification. If you wish to use, adapt, include in modpacks
+(via bundling), or distribute any part of this Mod in a manner otherwise
+restricted by this License, please contact the author directly. 
+
+Permissions may be granted on a case-by-case basis at the author's sole
+discretion. Community & Support Discord: https://discord.gg/RTjVKhnPT3
+
+5. PLATFORM & SERVICE COMPLIANCE (UNIVERSAL CLAUSE) Nothing in this License
+shall restrict, override, or conflict with the Terms of Service (ToS), End User
+License Agreements (EULA), or legal distribution requirements of any game
+developer, publisher, or distribution platform (including but not limited to
+official mod portals, Steam Workshop, Modrinth) where the original author
+officially publishes or distributes the Mod. All permissions granted to such
+platforms or entity owners by the author remain fully effective.
+
+6. DISCLAIMER OF WARRANTY The Mod is provided "as is", without warranty of any
+kind, express or implied. In no event shall the author be liable for any claim,
+damages, or other liability arising from the use of the Mod.
+==============================================================================
+

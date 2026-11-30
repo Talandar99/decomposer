@@ -1,0 +1,26 @@
+---------------------------------------------------------------------------------------------------
+Version: 1.0.0
+Date: 2026-11-30
+  Info:
+    - Updated to factorio 2.1
+  Changes:
+    - added salt preservation. 
+    - added forced selection technology
+    - fermented fish can now be eaten
+    - added exotic lithic bio-decomposition for exotic ores
+    - oxide asteroid melting now gives salt water and needs salt
+    - added compatibility for muria, paracelsin, planetaris, foliax, obsidiax, vesta
+    - decomposer is now crafted on Gleba from a biochamber. Also only biochambers and decomposers can make it
+    - added asteroid bioprocessing (previously in pelagos)
+    - added degradation modules (previously in pelagos)
+    - added improvised landfill technology and sandfill (previously in pelagos)
+    - added infinite researches for cultivation and landfill productivity (previously in pelagos)
+    - added methane (previously in pelagos)
+---------------------------------------------------------------------------------------------------
+Version: 0.1.0
+Date: 2026-06-05
+  Changes:
+    - initial release
+  Info:
+    - temporarly incompatible with pelagos, it will be added to it with 1.0 release
+---------------------------------------------------------------------------------------------------
