@@ -1,4 +1,10 @@
 ---------------------------------------------------------------------------------------------------
+Version: 1.2.0
+Date: 2026-12-04
+  Changes:
+    - added corrosive firearm magazine and capsule rockets (previously in pelagos)
+    - added capsule rockets (previously in pelagos)
+---------------------------------------------------------------------------------------------------
 Version: 1.1.0
 Date: 2026-12-01
   Changes:
