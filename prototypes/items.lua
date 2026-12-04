@@ -224,3 +224,145 @@ data:extend({
 		effect = { quality = -0.40, speed = 0.15, consumption = -0.05 },
 	},
 })
+
+data:extend({
+	{
+		type = "damage-type",
+		name = "corrosive",
+	},
+})
+
+data:extend({
+	{
+		type = "ammo",
+		name = "corrosive-firearm-magazine",
+		icon = "__decomposer__/graphics/corrosive-firearm-magazine.png",
+		ammo_category = "bullet",
+		ammo_type = {
+			action = {
+				{
+					type = "direct",
+					action_delivery = {
+						{
+							type = "instant",
+							source_effects = {
+								{
+									type = "create-explosion",
+									entity_name = "explosion-gunshot",
+									only_when_visible = true,
+								},
+							},
+							target_effects = {
+								{
+									type = "create-entity",
+									entity_name = "explosion-hit",
+									offsets = { { 0, 1 } },
+									offset_deviation = { { -0.5, -0.5 }, { 0.5, 0.5 } },
+									only_when_visible = true,
+								},
+								{
+									type = "damage",
+									damage = { amount = 8, type = "corrosive" },
+								},
+								{
+									type = "activate-impact",
+									deliver_category = "bullet",
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+		magazine_size = 10,
+		subgroup = "ammo",
+		order = "a[basic-clips]-b[decomposition-firearm-magazine]",
+		inventory_move_sound = item_sounds.ammo_small_inventory_move,
+		pick_sound = item_sounds.ammo_small_inventory_pickup,
+		drop_sound = item_sounds.ammo_small_inventory_move,
+		stack_size = 100,
+		weight = 20 * kg,
+	},
+	{
+		type = "ammo",
+		name = "poison-rocket",
+		icon = "__decomposer__/graphics/poison-rocket.png",
+		pictures = {
+			layers = {
+				{
+					size = 64,
+					filename = "__decomposer__/graphics/poison-rocket.png",
+					scale = 0.5,
+					mipmap_count = 4,
+				},
+			},
+		},
+		ammo_category = "rocket",
+		ammo_type = {
+			range_modifier = 1.5,
+			cooldown_modifier = 5,
+			target_type = "position",
+			action = {
+				type = "direct",
+				action_delivery = {
+					type = "projectile",
+					projectile = "poison-capsule",
+					acceleration = 0.01,
+					starting_speed = 0.3,
+					source_effects = {
+						type = "create-entity",
+						entity_name = "explosion-hit",
+					},
+				},
+			},
+		},
+		subgroup = "ammo",
+		order = "d[rocket-launcher]-d[poison-rocket]",
+		inventory_move_sound = item_sounds.atomic_bomb_inventory_move,
+		pick_sound = item_sounds.atomic_bomb_inventory_pickup,
+		drop_sound = item_sounds.atomic_bomb_inventory_move,
+		stack_size = 100,
+		weight = 10 * kg,
+	},
+	{
+		type = "ammo",
+		name = "slowdown-rocket",
+		icon = "__decomposer__/graphics/slowdown-rocket.png",
+		pictures = {
+			layers = {
+				{
+					size = 64,
+					filename = "__decomposer__/graphics/slowdown-rocket.png",
+					scale = 0.5,
+					mipmap_count = 4,
+				},
+			},
+		},
+		ammo_category = "rocket",
+		ammo_type = {
+			range_modifier = 1.5,
+			cooldown_modifier = 10,
+			target_type = "position",
+			action = {
+				type = "direct",
+				action_delivery = {
+					type = "projectile",
+					projectile = "slowdown-capsule",
+					acceleration = 0.01,
+					starting_speed = 0.3,
+					source_effects = {
+						type = "create-entity",
+						entity_name = "explosion-hit",
+					},
+				},
+			},
+		},
+		subgroup = "ammo",
+		order = "d[rocket-launcher]-d[slowdown-rocket]",
+		inventory_move_sound = item_sounds.atomic_bomb_inventory_move,
+		pick_sound = item_sounds.atomic_bomb_inventory_pickup,
+		drop_sound = item_sounds.atomic_bomb_inventory_move,
+		stack_size = 100,
+		weight = 10 * kg,
+	},
+})

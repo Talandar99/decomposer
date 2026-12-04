@@ -83,6 +83,33 @@ data:extend({
 data:extend({
 	{
 		type = "technology",
+		name = "capsule-rockets",
+		icon = "__decomposer__/graphics/capsule-rockets.png",
+		icon_size = 80,
+		effects = {
+			{ type = "unlock-recipe", recipe = "poison-rocket" },
+			{ type = "unlock-recipe", recipe = "slowdown-rocket" },
+		},
+		prerequisites = { "organic-decomposition", "military-3" },
+		unit = {
+			count_formula = "1000",
+			ingredients = {
+				{ "automation-science-pack", 1 },
+				{ "logistic-science-pack", 1 },
+				{ "chemical-science-pack", 1 },
+				{ "military-science-pack", 1 },
+				{ "space-science-pack", 1 },
+				{ "agricultural-science-pack", 1 },
+			},
+			time = 60,
+		},
+		order = "[decomposer]",
+	},
+})
+
+data:extend({
+	{
+		type = "technology",
 		name = "lithic-decomposition",
 		icon = "__decomposer__/graphics/lithic-decomposition.png",
 		icon_size = 128,
@@ -97,6 +124,30 @@ data:extend({
 		prerequisites = { "decomposer" },
 		unit = {
 			count = 1000,
+			ingredients = {
+				{ "automation-science-pack", 1 },
+				{ "logistic-science-pack", 1 },
+				{ "chemical-science-pack", 1 },
+				{ "space-science-pack", 1 },
+				{ "agricultural-science-pack", 1 },
+			},
+			time = 60,
+		},
+		order = "[decomposer]",
+	},
+})
+data:extend({
+	{
+		type = "technology",
+		name = "corrosive-firearm-magazine",
+		icon = "__decomposer__/graphics/corrosive-firearm-magazine-tech.png",
+		icon_size = 256,
+		effects = {
+			{ type = "unlock-recipe", recipe = "corrosive-firearm-magazine" },
+		},
+		prerequisites = { "lithic-decomposition" },
+		unit = {
+			count = 500,
 			ingredients = {
 				{ "automation-science-pack", 1 },
 				{ "logistic-science-pack", 1 },

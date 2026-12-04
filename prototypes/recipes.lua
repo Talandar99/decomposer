@@ -231,7 +231,12 @@ data:extend({
 		name = "lithic-bacteria-cultivation-asteroid",
 		icons = {
 			{ icon = "__decomposer__/graphics/lithic-bacteria-cultivation.png", icon_size = 64 },
-			{ icon = "__space-age__/graphics/icons/metallic-asteroid-chunk.png", icon_size = 64, scale = 0.3, shift = { 8, 8 } },
+			{
+				icon = "__space-age__/graphics/icons/metallic-asteroid-chunk.png",
+				icon_size = 64,
+				scale = 0.3,
+				shift = { 8, 8 },
+			},
 		},
 		categories = { "decomposition" },
 		subgroup = "agriculture-processes",
@@ -862,5 +867,47 @@ data:extend({
 			tertiary = { r = 0.36, g = 0.254, b = 0.205, a = 1.000 },
 			quaternary = { r = 0.468, g = 0.33, b = 0.266, a = 1.000 },
 		},
+	},
+})
+
+data:extend({
+	{
+		type = "recipe",
+		name = "corrosive-firearm-magazine",
+		categories = { "decomposition" },
+		energy_required = 5,
+		ingredients = {
+			{ type = "item", name = "firearm-magazine", amount = 5 },
+			{ type = "item", name = "lithic-bacteria", amount = 1 },
+		},
+		results = { { type = "item", name = "corrosive-firearm-magazine", amount = 5 } },
+		enabled = false,
+		auto_recycle = false,
+	},
+	{
+		type = "recipe",
+		name = "poison-rocket",
+		enabled = false,
+		energy_required = 5,
+		ingredients = {
+			{ type = "item", name = "iron-plate", amount = 1 },
+			{ type = "item", name = "poison-capsule", amount = 1 },
+			{ type = "item", name = "fermented-fish", amount = 1 },
+			{ type = "item", name = "explosives", amount = 1 },
+		},
+		results = { { type = "item", name = "poison-rocket", amount = 2 } },
+	},
+	{
+		type = "recipe",
+		name = "slowdown-rocket",
+		enabled = false,
+		energy_required = 5,
+		ingredients = {
+			{ type = "item", name = "iron-plate", amount = 1 },
+			{ type = "item", name = "slowdown-capsule", amount = 1 },
+			{ type = "item", name = "fermented-fish", amount = 1 },
+			{ type = "item", name = "explosives", amount = 1 },
+		},
+		results = { { type = "item", name = "slowdown-rocket", amount = 2 } },
 	},
 })
