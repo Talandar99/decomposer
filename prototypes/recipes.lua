@@ -5,6 +5,12 @@ data:extend({
 		group = "intermediate-products",
 		order = "m-ac",
 	},
+	{
+		type = "item-subgroup",
+		name = "salted-products",
+		group = "intermediate-products",
+		order = "n-a",
+	},
 })
 data:extend({
 	{
@@ -28,9 +34,9 @@ require("prototypes.utils.ore-decomposition")
 require("prototypes.utils.forced-selection")
 require("prototypes.utils.dust-recipe")
 
-salt_preservation_recipe("raw-fish", "__decomposer__/graphics/salted-fish.png")
-salt_preservation_recipe("pentapod-egg", "__decomposer__/graphics/salted-pentapod-egg.png")
-salt_preservation_recipe("biter-egg", "__decomposer__/graphics/salted-biter-egg.png")
+salt_preservation_recipe("raw-fish")
+salt_preservation_recipe("pentapod-egg")
+salt_preservation_recipe("biter-egg")
 make_ore_decomposition_recipe("stone", "sand", "__base__/graphics/icons/stone.png")
 
 -- iron

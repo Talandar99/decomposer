@@ -5,6 +5,8 @@ local ore_tint_colors = {
 	["holmium-ore"] = { r = 0.561, g = 0.362, b = 0.388 },
 	["tungsten-ore"] = { r = 0.304, g = 0.27, b = 0.436 },
 	["lithium"] = { r = 0.445, g = 0.45, b = 0.38 },
+	["beryllium-ore"] = { r = 0.393, g = 0.654, b = 0.529 },
+	["molybdenum-ore"] = { r = 0.168, g = 0.48, b = 0.614 },
 }
 
 function make_ore_decomposition_recipe(ingredient_item, result_item, tech_name)

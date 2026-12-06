@@ -173,7 +173,7 @@ data:extend({
 			--{ type = "unlock-recipe", recipe = "holmium-ore-decomposition" },
 			--{ type = "unlock-recipe", recipe = "holmium-solution-from-dust" },
 		},
-		prerequisites = { "lithic-decomposition", "electromagnetic-science-pack", "metallurgic-science-pack" },
+		prerequisites = { "lithic-decomposition", "metallurgic-science-pack", "lithic-melting-from-dust" },
 		unit = {
 			count = 2500,
 			ingredients = {
@@ -182,7 +182,6 @@ data:extend({
 				{ "chemical-science-pack", 1 },
 				{ "space-science-pack", 1 },
 				{ "agricultural-science-pack", 1 },
-				{ "electromagnetic-science-pack", 1 },
 				{ "metallurgic-science-pack", 1 },
 			},
 			time = 60,
@@ -197,7 +196,7 @@ data:extend({
 		icon = "__decomposer__/graphics/forced-selection.png",
 		icon_size = 200,
 		effects = {},
-		prerequisites = { "exotic-lithic-decomposition", "organic-decomposition" },
+		prerequisites = { "lithic-decomposition", "organic-decomposition" },
 		unit = {
 			count = 2500,
 			ingredients = {

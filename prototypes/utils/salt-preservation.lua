@@ -4,14 +4,55 @@ local salted_item_tint_colors = {
 	["biter-egg"] = { r = 0.723, g = 0.657, b = 0.595 },
 }
 
-function salt_preservation_recipe(item_name, icon_path)
+local function build_salted_icons(source_item)
+	local icons
+	if source_item.icons then
+		icons = table.deepcopy(source_item.icons)
+	elseif source_item.icon then
+		icons = { { icon = source_item.icon, icon_size = source_item.icon_size or 64 } }
+	else
+		return
+	end
+	icons[1].scale = 0.4
+	table.insert(icons, 1, {
+		icon = "__decomposer__/graphics/salt.png",
+		icon_size = 64,
+	})
+	table.insert(icons, {
+		icon = "__decomposer__/graphics/salt_low_transparency.png",
+		icon_size = 64,
+	})
+	return icons
+end
+
+local function build_washing_icons(source_item)
+	local icons = build_salted_icons(source_item)
+	if not icons then
+		return
+	end
+	for i, layer in ipairs(icons) do
+		if i ~= 2 then
+			layer.scale = (layer.scale or 1) * 0.8
+		end
+		layer.shift = { -8, -8 }
+	end
+	table.insert(icons, {
+		icon = (data.raw.fluid["water"] and data.raw.fluid["water"].icon)
+			or "__base__/graphics/icons/fluid/water.png",
+		icon_size = 64,
+		scale = 0.35,
+		shift = { 8, 8 },
+	})
+	return icons
+end
+
+function salt_preservation_recipe(item_name)
 	local item_color = salted_item_tint_colors[item_name] or { r = 0.45, g = 0.5, b = 0.5 }
 	local source_item = data.raw.item[item_name]
 		or data.raw.capsule[item_name]
 		or data.raw.ammo[item_name]
-		or data.raw.tool[item_name]
 
-	local target_icon = icon_path or source_item.icon
+	local salted_icons = build_salted_icons(source_item)
 
 	local source_item_locale = source_item.localised_name
 		or (source_item.place_as_equipment_result and {
@@ -24,8 +65,11 @@ function salt_preservation_recipe(item_name, icon_path)
 	local salted_item_name = "salted-" .. item_name
 	local salted_item = table.deepcopy(source_item)
 	salted_item.name = salted_item_name
-	salted_item.icon = target_icon
-	salted_item.icons = nil
+	salted_item.icons = salted_icons
+	salted_item.subgroup = "salted-products"
+	salted_item.order = "a-" .. source_item.order
+	salted_item.icon = nil
+	salted_item.icon_size = nil
 	salted_item.localised_name = { "item-name.salted-item", source_item_locale }
 	salted_item.localised_description = { "item-description.salted-item", source_item_locale }
 
@@ -38,14 +82,15 @@ function salt_preservation_recipe(item_name, icon_path)
 		type = "recipe",
 		name = salting_recipe_name,
 		categories = { "crafting" },
-		subgroup = source_item.subgroup,
-		order = source_item.order,
+		subgroup = "salted-products",
+		order = "a-" .. source_item.order,
 		localised_name = { "recipe-name.salting-item", source_item_locale },
 		enabled = false,
 		allow_productivity = false,
 		allow_quality = false,
 		auto_recycle = false,
 		energy_required = 1,
+		icons = salted_icons,
 		ingredients = {
 			{ type = "item", name = item_name, amount = 1 },
 			{ type = "item", name = "salt", amount = 10 },
@@ -66,25 +111,15 @@ function salt_preservation_recipe(item_name, icon_path)
 		type = "recipe",
 		name = washing_recipe_name,
 		categories = { "crafting-with-fluid" },
-		subgroup = source_item.subgroup,
-		order = source_item.order,
+		subgroup = "salted-products",
+		order = "b-" .. source_item.order,
 		localised_name = { "recipe-name.washing-item", source_item_locale },
 		enabled = false,
 		allow_productivity = false,
 		allow_quality = false,
 		auto_recycle = false,
 		energy_required = 1,
-		icons = {
-			{
-				icon = target_icon,
-			},
-			{
-				icon = (data.raw.fluid["water"] and data.raw.fluid["water"].icon)
-					or "__base__/graphics/icons/fluid/water.png",
-				scale = 0.35,
-				shift = { 8, 8 },
-			},
-		},
+		icons = build_washing_icons(source_item),
 		ingredients = {
 			{ type = "item", name = salted_item_name, amount = 1 },
 			{ type = "fluid", name = "water", amount = 200 },

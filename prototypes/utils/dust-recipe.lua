@@ -7,6 +7,8 @@ local dust_tint_colors = {
 	["gold-dust"] = { r = 0.653, g = 0.528, b = 0.301 },
 	["lead-dust"] = { r = 0.359, g = 0.29, b = 0.234 },
 	["zinc-dust"] = { r = 0.508, g = 0.558, b = 0.545 },
+	["beryllium-dust"] = { r = 0.673, g = 0.778, b = 0.691 },
+	["molybdenum-dust"] = { r = 0.689, g = 0.886, b = 0.938 },
 }
 
 function make_dust_recipe(item_name, dust_name, recipe_name, tech_name)

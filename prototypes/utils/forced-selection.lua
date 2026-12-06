@@ -2,6 +2,7 @@ local selection_tint_colors = {
 	["copper-bacteria"] = { r = 0.722, g = 0.497, b = 0.295 },
 	["iron-bacteria"] = { r = 0.362, g = 0.529, b = 0.636 },
 	["fermentation-bacteria"] = { r = 0.474, g = 0.581, b = 0.35 },
+	["gold-bacteria"] = { r = 0.81, g = 0.66, b = 0.246 },
 }
 
 function make_accelerated_selection_recipe(ingredient_item)
