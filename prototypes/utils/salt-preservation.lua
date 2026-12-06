@@ -37,8 +37,7 @@ local function build_washing_icons(source_item)
 		layer.shift = { -8, -8 }
 	end
 	table.insert(icons, {
-		icon = (data.raw.fluid["water"] and data.raw.fluid["water"].icon)
-			or "__base__/graphics/icons/fluid/water.png",
+		icon = (data.raw.fluid["water"] and data.raw.fluid["water"].icon) or "__base__/graphics/icons/fluid/water.png",
 		icon_size = 64,
 		scale = 0.35,
 		shift = { 8, 8 },
@@ -48,9 +47,7 @@ end
 
 function salt_preservation_recipe(item_name)
 	local item_color = salted_item_tint_colors[item_name] or { r = 0.45, g = 0.5, b = 0.5 }
-	local source_item = data.raw.item[item_name]
-		or data.raw.capsule[item_name]
-		or data.raw.ammo[item_name]
+	local source_item = data.raw.item[item_name] or data.raw.capsule[item_name] or data.raw.ammo[item_name]
 
 	local salted_icons = build_salted_icons(source_item)
 

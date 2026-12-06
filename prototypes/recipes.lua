@@ -417,6 +417,7 @@ data:extend({
 			{ icon = "__decomposer__/graphics/lithic-bacteria.png", icon_size = 64 },
 			{ icon = "__decomposer__/graphics/salt-water.png", icon_size = 64, scale = 0.3, shift = { 8, 8 } },
 		},
+
 		enabled = false,
 		auto_recycle = false,
 		energy_required = 5,
