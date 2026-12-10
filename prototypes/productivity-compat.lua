@@ -49,4 +49,5 @@ if mods["obsidiax"] then
 end
 if mods["skewer_planet_vesta"] then
 	add_to_landfill_productivity("vesta-foundation", 0.1)
+	add_to_cultivation_productivity("ske_algea_clump_rare", 0.1)
 end

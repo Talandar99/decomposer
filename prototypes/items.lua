@@ -46,6 +46,20 @@ data:extend({
 		--spoil_ticks = 3 * minute,
 		spoil_result = "spoilage",
 	},
+	{
+		type = "item",
+		name = "oxygen-bacteria",
+		icon = "__decomposer__/graphics/oxygen-bacteria.png",
+		subgroup = "agriculture-processes",
+		order = "b[agriculture]-d[bacteria]-eac[oxygen-bacteria]",
+		inventory_move_sound = space_age_item_sounds.agriculture_inventory_move,
+		pick_sound = space_age_item_sounds.agriculture_inventory_pickup,
+		drop_sound = space_age_item_sounds.agriculture_inventory_move,
+		stack_size = 20,
+		weight = 1 * kg,
+		spoil_ticks = 10 * minute,
+		spoil_result = "spoilage",
+	},
 })
 data:extend({
 	{

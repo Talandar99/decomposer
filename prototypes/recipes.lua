@@ -59,6 +59,7 @@ make_dust_recipe("tungsten-ore", "tungsten-dust", "tungsten-carbide", "exotic-li
 make_accelerated_selection_recipe("copper-bacteria")
 make_accelerated_selection_recipe("iron-bacteria")
 make_accelerated_selection_recipe("fermentation-bacteria")
+make_accelerated_selection_recipe("oxygen-bacteria")
 
 -- lithium
 make_ore_decomposition_recipe("lithium", "lithium-dust", "exotic-lithic-decomposition")
@@ -403,6 +404,162 @@ data:extend({
 			secondary = { r = 0.397, g = 0.359, b = 0.312, a = 1.000 },
 			tertiary = { r = 0.331, g = 0.299, b = 0.26, a = 1.000 },
 			quaternary = { r = 0.397, g = 0.359, b = 0.312, a = 1.000 },
+		},
+	},
+})
+
+local oxygen_bacteria_icon = "__decomposer__/graphics/oxygen-bacteria.png"
+local oxygen_icon = "__decomposer__/graphics/oxygen.png"
+
+data:extend({
+	{
+		type = "recipe",
+		name = "oxygen-bacteria",
+		icons = {
+			{ icon = oxygen_bacteria_icon, icon_size = 64 },
+			{ icon = "__decomposer__/graphics/fermentation-bacteria.png", icon_size = 64, scale = 0.3, shift = { 8, 8 } },
+		},
+		categories = { "decomposition", "organic" },
+		subgroup = "agriculture-processes",
+		order = "b[agriculture]-d[bacteria]-eac[oxygen-bacteria]",
+		enabled = false,
+		allow_productivity = false,
+		energy_required = 4,
+		ingredients = {
+			{ type = "item", name = "fermentation-bacteria", amount = 2 },
+			{ type = "item", name = "nutrients", amount = 40 },
+			{ type = "fluid", name = "water", amount = 100 },
+		},
+		results = {
+			{
+				type = "item",
+				name = "oxygen-bacteria",
+				amount = 1,
+				independent_probability = 0.5,
+				shared_probability = { min = 0, max = 1 },
+			},
+		},
+		main_product = "oxygen-bacteria",
+	},
+	{
+		type = "recipe",
+		name = "oxygen-bacteria-cultivation",
+		icons = {
+			{ icon = "__decomposer__/graphics/oxygen-bacteria-cultivation.png", icon_size = 64 },
+		},
+		categories = { "decomposition", "organic" },
+		subgroup = "agriculture-processes",
+		order = "b[agriculture]-d[bacteria]-ead[oxygen-bacteria-cultivation]",
+		enabled = false,
+		allow_productivity = true,
+		energy_required = 8,
+		ingredients = {
+			{ type = "item", name = "oxygen-bacteria", amount = 1 },
+			{ type = "item", name = "nutrients", amount = 200 },
+			{ type = "fluid", name = "water", amount = 100 },
+		},
+		results = {
+			{ type = "item", name = "oxygen-bacteria", amount = 20, reset_freshness_on_craft = true },
+		},
+		main_product = "oxygen-bacteria",
+		show_amount_in_title = false,
+	},
+	{
+		type = "recipe",
+		name = "oxygen-bacteria-oxygen-production",
+		icons = {
+			{ icon = oxygen_icon, icon_size = 64 },
+			{ icon = oxygen_bacteria_icon, icon_size = 64, scale = 0.3, shift = { 8, 8 } },
+		},
+		categories = { "decomposition" },
+		subgroup = "fluid-recipes",
+		order = "d[other-chemistry]-d[oxygen-bacteria]",
+		enabled = false,
+		allow_productivity = true,
+		energy_required = 4,
+		ingredients = {
+			{ type = "item", name = "oxygen-bacteria", amount = 1 },
+			{ type = "fluid", name = "water", amount = 50 },
+		},
+		results = {
+			{ type = "fluid", name = "oxygen", amount = 40 },
+			{ type = "item", name = "oxygen-bacteria", amount = 1, independent_probability = 0.5 },
+		},
+		main_product = "oxygen",
+	},
+	{
+		type = "recipe",
+		name = "nutrients-from-spoilage-oxygen",
+		icons = {
+			{ icon = "__space-age__/graphics/icons/nutrients.png", icon_size = 64 },
+			{ icon = oxygen_icon, icon_size = 64, scale = 0.3, shift = { 8, 8 } },
+		},
+		categories = { "decomposition", "organic" },
+		subgroup = "decomposition-products",
+		order = "c[nutrients]-d[nutrients-from-spoilage-oxygen]",
+		enabled = false,
+		allow_productivity = true,
+		energy_required = 2,
+		ingredients = {
+			{ type = "item", name = "spoilage", amount = 15 },
+			{ type = "fluid", name = "oxygen", amount = 20 },
+		},
+		results = {
+			{ type = "item", name = "nutrients", amount = 2, percent_spoiled = 0.5 },
+		},
+	},
+	{
+		type = "recipe",
+		name = "nutrients-from-spoilage-methane-oxygen",
+		icons = {
+			{ icon = "__space-age__/graphics/icons/nutrients.png", icon_size = 64 },
+			{ icon = "__decomposer__/graphics/methane.png", icon_size = 64, scale = 0.3, shift = { -8, 8 } },
+			{ icon = oxygen_icon, icon_size = 64, scale = 0.3, shift = { 8, 8 } },
+		},
+		categories = { "decomposition", "organic" },
+		subgroup = "decomposition-products",
+		order = "c[nutrients]-e[nutrients-from-spoilage-methane-oxygen]",
+		enabled = false,
+		allow_productivity = true,
+		energy_required = 2,
+		ingredients = {
+			{ type = "item", name = "spoilage", amount = 10 },
+			{ type = "fluid", name = "oxygen", amount = 20 },
+			{ type = "fluid", name = "methane", amount = 50 },
+		},
+		results = {
+			{ type = "item", name = "nutrients", amount = 3, percent_spoiled = 0.5 },
+		},
+	},
+	{
+		type = "recipe",
+		name = "oxygen-bacteria-fish-breeding",
+		icons = {
+			{ icon = "__space-age__/graphics/icons/fish-breeding.png", icon_size = 64 },
+			{ icon = oxygen_bacteria_icon, icon_size = 64, scale = 0.3, shift = { 8, 8 } },
+		},
+		categories = { "organic" },
+		subgroup = "nauvis-agriculture",
+		order = "b[nauvis-agriculture]-b[fish-breeding]-z[oxygen-bacteria]",
+		enabled = false,
+		allow_productivity = false,
+		allow_quality = false,
+		auto_recycle = false,
+		energy_required = 6,
+		ingredients = {
+			{ type = "item", name = "raw-fish", amount = 2, ignored_by_stats = 2 },
+			{ type = "item", name = "oxygen-bacteria", amount = 10 },
+			{ type = "fluid", name = "water", amount = 100 },
+		},
+		results = {
+			{
+				type = "item",
+				name = "raw-fish",
+				amount = 3,
+				ignored_by_stats = 2,
+				ignored_by_productivity = 2,
+				reset_freshness_on_craft = true,
+			},
 		},
 	},
 })

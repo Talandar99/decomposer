@@ -83,6 +83,35 @@ data:extend({
 data:extend({
 	{
 		type = "technology",
+		name = "oxygen-bacteria",
+		icon = "__decomposer__/graphics/oxygen-bacteria-tech.png",
+		icon_size = 256,
+		effects = {
+			{ type = "unlock-recipe", recipe = "oxygen-bacteria" },
+			{ type = "unlock-recipe", recipe = "oxygen-bacteria-cultivation" },
+			{ type = "unlock-recipe", recipe = "oxygen-bacteria-oxygen-production" },
+			{ type = "unlock-recipe", recipe = "nutrients-from-spoilage-oxygen" },
+			{ type = "unlock-recipe", recipe = "nutrients-from-spoilage-methane-oxygen" },
+			{ type = "unlock-recipe", recipe = "oxygen-bacteria-fish-breeding" },
+		},
+		prerequisites = { "organic-decomposition" },
+		unit = {
+			count_formula = "500",
+			ingredients = {
+				{ "automation-science-pack", 1 },
+				{ "logistic-science-pack", 1 },
+				{ "chemical-science-pack", 1 },
+				{ "space-science-pack", 1 },
+				{ "agricultural-science-pack", 1 },
+			},
+			time = 60,
+		},
+	},
+})
+
+data:extend({
+	{
+		type = "technology",
 		name = "capsule-rockets",
 		icon = "__decomposer__/graphics/capsule-rockets.png",
 		icon_size = 80,
@@ -428,6 +457,11 @@ data:extend({
 			{
 				type = "change-recipe-productivity",
 				recipe = "copper-bacteria-cultivation",
+				change = 0.1,
+			},
+			{
+				type = "change-recipe-productivity",
+				recipe = "oxygen-bacteria-cultivation",
 				change = 0.1,
 			},
 			--{
