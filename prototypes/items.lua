@@ -48,10 +48,10 @@ data:extend({
 	},
 	{
 		type = "item",
-		name = "oxygen-bacteria",
+		name = "green-algae",
 		icon = "__decomposer__/graphics/oxygen-bacteria.png",
 		subgroup = "agriculture-processes",
-		order = "b[agriculture]-d[bacteria]-eac[oxygen-bacteria]",
+		order = "b[agriculture]-d[bacteria]-eac[green-algae]",
 		inventory_move_sound = space_age_item_sounds.agriculture_inventory_move,
 		pick_sound = space_age_item_sounds.agriculture_inventory_pickup,
 		drop_sound = space_age_item_sounds.agriculture_inventory_move,

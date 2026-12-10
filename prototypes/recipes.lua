@@ -59,7 +59,7 @@ make_dust_recipe("tungsten-ore", "tungsten-dust", "tungsten-carbide", "exotic-li
 make_accelerated_selection_recipe("copper-bacteria")
 make_accelerated_selection_recipe("iron-bacteria")
 make_accelerated_selection_recipe("fermentation-bacteria")
-make_accelerated_selection_recipe("oxygen-bacteria")
+make_accelerated_selection_recipe("green-algae")
 
 -- lithium
 make_ore_decomposition_recipe("lithium", "lithium-dust", "exotic-lithic-decomposition")
@@ -408,20 +408,25 @@ data:extend({
 	},
 })
 
-local oxygen_bacteria_icon = "__decomposer__/graphics/oxygen-bacteria.png"
+local green_algae_icon = "__decomposer__/graphics/oxygen-bacteria.png"
 local oxygen_icon = "__decomposer__/graphics/oxygen.png"
 
 data:extend({
 	{
 		type = "recipe",
-		name = "oxygen-bacteria",
+		name = "green-algae",
 		icons = {
-			{ icon = oxygen_bacteria_icon, icon_size = 64 },
-			{ icon = "__decomposer__/graphics/fermentation-bacteria.png", icon_size = 64, scale = 0.3, shift = { 8, 8 } },
+			{ icon = green_algae_icon, icon_size = 64 },
+			{
+				icon = "__decomposer__/graphics/fermentation-bacteria.png",
+				icon_size = 64,
+				scale = 0.3,
+				shift = { 8, 8 },
+			},
 		},
 		categories = { "decomposition", "organic" },
 		subgroup = "agriculture-processes",
-		order = "b[agriculture]-d[bacteria]-eac[oxygen-bacteria]",
+		order = "b[agriculture]-d[bacteria]-eac[green-algae]",
 		enabled = false,
 		allow_productivity = false,
 		energy_required = 4,
@@ -433,57 +438,64 @@ data:extend({
 		results = {
 			{
 				type = "item",
-				name = "oxygen-bacteria",
+				name = "green-algae",
 				amount = 1,
 				independent_probability = 0.5,
 				shared_probability = { min = 0, max = 1 },
 			},
 		},
-		main_product = "oxygen-bacteria",
+		main_product = "green-algae",
 	},
 	{
 		type = "recipe",
-		name = "oxygen-bacteria-cultivation",
+		name = "green-algae-cultivation",
 		icons = {
 			{ icon = "__decomposer__/graphics/oxygen-bacteria-cultivation.png", icon_size = 64 },
 		},
 		categories = { "decomposition", "organic" },
 		subgroup = "agriculture-processes",
-		order = "b[agriculture]-d[bacteria]-ead[oxygen-bacteria-cultivation]",
+		order = "b[agriculture]-d[bacteria]-ead[green-algae-cultivation]",
 		enabled = false,
 		allow_productivity = true,
-		energy_required = 8,
+		maximum_productivity = 3,
+		energy_required = 10,
 		ingredients = {
-			{ type = "item", name = "oxygen-bacteria", amount = 1 },
-			{ type = "item", name = "nutrients", amount = 200 },
+			{ type = "item", name = "green-algae", amount = 1 },
+			{ type = "item", name = "nutrients", amount = 100 },
 			{ type = "fluid", name = "water", amount = 100 },
 		},
 		results = {
-			{ type = "item", name = "oxygen-bacteria", amount = 20, reset_freshness_on_craft = true },
+			{ type = "item", name = "green-algae", amount = 50, reset_freshness_on_craft = true },
 		},
-		main_product = "oxygen-bacteria",
+		main_product = "green-algae",
 		show_amount_in_title = false,
 	},
 	{
 		type = "recipe",
-		name = "oxygen-bacteria-oxygen-production",
+		name = "green-algae-oxygen-production",
 		icons = {
 			{ icon = oxygen_icon, icon_size = 64 },
-			{ icon = oxygen_bacteria_icon, icon_size = 64, scale = 0.3, shift = { 8, 8 } },
+			{ icon = green_algae_icon, icon_size = 64, scale = 0.3, shift = { 8, 8 } },
 		},
 		categories = { "decomposition" },
 		subgroup = "fluid-recipes",
-		order = "d[other-chemistry]-d[oxygen-bacteria]",
+		order = "d[other-chemistry]-d[green-algae]",
 		enabled = false,
 		allow_productivity = true,
 		energy_required = 4,
 		ingredients = {
-			{ type = "item", name = "oxygen-bacteria", amount = 1 },
+			{ type = "item", name = "green-algae", amount = 1 },
 			{ type = "fluid", name = "water", amount = 50 },
 		},
 		results = {
 			{ type = "fluid", name = "oxygen", amount = 40 },
-			{ type = "item", name = "oxygen-bacteria", amount = 1, independent_probability = 0.5 },
+			{
+				type = "item",
+				name = "green-algae",
+				amount = 1,
+				independent_probability = 0.5,
+				reset_freshness_on_craft = true,
+			},
 		},
 		main_product = "oxygen",
 	},
@@ -529,37 +541,6 @@ data:extend({
 		},
 		results = {
 			{ type = "item", name = "nutrients", amount = 3, percent_spoiled = 0.5 },
-		},
-	},
-	{
-		type = "recipe",
-		name = "oxygen-bacteria-fish-breeding",
-		icons = {
-			{ icon = "__space-age__/graphics/icons/fish-breeding.png", icon_size = 64 },
-			{ icon = oxygen_bacteria_icon, icon_size = 64, scale = 0.3, shift = { 8, 8 } },
-		},
-		categories = { "organic" },
-		subgroup = "nauvis-agriculture",
-		order = "b[nauvis-agriculture]-b[fish-breeding]-z[oxygen-bacteria]",
-		enabled = false,
-		allow_productivity = false,
-		allow_quality = false,
-		auto_recycle = false,
-		energy_required = 6,
-		ingredients = {
-			{ type = "item", name = "raw-fish", amount = 2, ignored_by_stats = 2 },
-			{ type = "item", name = "oxygen-bacteria", amount = 10 },
-			{ type = "fluid", name = "water", amount = 100 },
-		},
-		results = {
-			{
-				type = "item",
-				name = "raw-fish",
-				amount = 3,
-				ignored_by_stats = 2,
-				ignored_by_productivity = 2,
-				reset_freshness_on_craft = true,
-			},
 		},
 	},
 })

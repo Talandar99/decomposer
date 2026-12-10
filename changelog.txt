@@ -1,4 +1,12 @@
 ---------------------------------------------------------------------------------------------------
+Version: 1.4.0
+Date: 2026-12-11
+  Changes:
+    - added green algae cultivation and oxygen production
+    - added nutrients recovery from spoilage using oxygen, with an optional methane route
+    - added green algae to forced selection and cultivation productivity
+    - added cultivation productivity compatibility for Vesta exotic algae breeding recipe
+---------------------------------------------------------------------------------------------------
 Version: 1.3.0
 Date: 2026-12-06
   Changes:

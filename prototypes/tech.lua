@@ -83,16 +83,15 @@ data:extend({
 data:extend({
 	{
 		type = "technology",
-		name = "oxygen-bacteria",
+		name = "green-algae",
 		icon = "__decomposer__/graphics/oxygen-bacteria-tech.png",
 		icon_size = 256,
 		effects = {
-			{ type = "unlock-recipe", recipe = "oxygen-bacteria" },
-			{ type = "unlock-recipe", recipe = "oxygen-bacteria-cultivation" },
-			{ type = "unlock-recipe", recipe = "oxygen-bacteria-oxygen-production" },
+			{ type = "unlock-recipe", recipe = "green-algae" },
+			{ type = "unlock-recipe", recipe = "green-algae-cultivation" },
+			{ type = "unlock-recipe", recipe = "green-algae-oxygen-production" },
 			{ type = "unlock-recipe", recipe = "nutrients-from-spoilage-oxygen" },
 			{ type = "unlock-recipe", recipe = "nutrients-from-spoilage-methane-oxygen" },
-			{ type = "unlock-recipe", recipe = "oxygen-bacteria-fish-breeding" },
 		},
 		prerequisites = { "organic-decomposition" },
 		unit = {
@@ -461,7 +460,7 @@ data:extend({
 			},
 			{
 				type = "change-recipe-productivity",
-				recipe = "oxygen-bacteria-cultivation",
+				recipe = "green-algae-cultivation",
 				change = 0.1,
 			},
 			--{
@@ -475,7 +474,7 @@ data:extend({
 				change = 0.1,
 			},
 		},
-		prerequisites = { "organic-decomposition", "lithic-decomposition", "forced-selection" },
+		prerequisites = { "organic-decomposition", "lithic-decomposition", "forced-selection", "green-algae" },
 		unit = {
 			--count_formula = "1.5^L*1000",
 			count_formula = "1.5^L*1000",
