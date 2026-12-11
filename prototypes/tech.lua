@@ -88,7 +88,9 @@ data:extend({
 		icon_size = 256,
 		effects = {
 			{ type = "unlock-recipe", recipe = "green-algae" },
-			{ type = "unlock-recipe", recipe = "green-algae-cultivation" },
+			{ type = "unlock-recipe", recipe = "green-algae-cultivation-low-solar" },
+			{ type = "unlock-recipe", recipe = "green-algae-cultivation-mid-solar" },
+			{ type = "unlock-recipe", recipe = "green-algae-cultivation-high-solar" },
 			{ type = "unlock-recipe", recipe = "green-algae-oxygen-production" },
 			{ type = "unlock-recipe", recipe = "nutrients-from-spoilage-oxygen" },
 			{ type = "unlock-recipe", recipe = "nutrients-from-spoilage-methane-oxygen" },
@@ -460,7 +462,17 @@ data:extend({
 			},
 			{
 				type = "change-recipe-productivity",
-				recipe = "green-algae-cultivation",
+				recipe = "green-algae-cultivation-low-solar",
+				change = 0.1,
+			},
+			{
+				type = "change-recipe-productivity",
+				recipe = "green-algae-cultivation-mid-solar",
+				change = 0.1,
+			},
+			{
+				type = "change-recipe-productivity",
+				recipe = "green-algae-cultivation-high-solar",
 				change = 0.1,
 			},
 			--{
