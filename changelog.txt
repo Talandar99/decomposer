@@ -6,7 +6,7 @@ Date: 2026-12-11
   Balancing:
     - adjusted nutrients from spoilage recipes using spoilage, oxygen, and methane
   Bugfixes:
-    - disabled automatic recycling for nutrients recipes
+    - disabled automatic recycling for nutrients recipes (in decomposer)
 ---------------------------------------------------------------------------------------------------
 Version: 1.4.0
 Date: 2026-12-11
