@@ -1,4 +1,13 @@
 ---------------------------------------------------------------------------------------------------
+Version: 1.5.0
+Date: 2026-12-11
+  Changes:
+    - split green algae cultivation into recipes based on solar power
+  Balancing:
+    - adjusted nutrients from spoilage recipes using spoilage, oxygen, and methane
+  Bugfixes:
+    - disabled automatic recycling for nutrients recipes
+---------------------------------------------------------------------------------------------------
 Version: 1.4.0
 Date: 2026-12-11
   Changes:
